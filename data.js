@@ -16,6 +16,11 @@ window.SITE_CONFIG = {
       "image": "images/1778754975589-Alpha-comp.257.webp"
     },
     {
+      "label": "CAD",
+      "hash": "cad",
+      "image": "images/1797415430207-portable-generator-portable-generator.98.webp"
+    },
+    {
       "label": "ONCHAIN",
       "hash": "onchain",
       "image": "images/1778685581971-checks-spaces_-resize.png"
@@ -423,6 +428,292 @@ window.PROJECTS = {
         {
           "type": "image",
           "url": "images/1778753389534-Smart-Steth.59.webp"
+        }
+      ]
+    }
+  ],
+  "cad": [
+    {
+      "id": "cad-portable-generator",
+      "title": "Portable Power Station",
+      "desc": "Wheeled power station with a telescopic handle and swappable battery bays. Modeled in Rhino, rendered in KeyShot, with orthographic views.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797415430207-portable-generator-portable-generator.98.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330545-portable-generator-portable-generator-v1.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797415430208-portable-generator-portable-generator.104.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797415430209-portable-generator-portable-generator.106.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797415430210-portable-generator-portable-generator.105.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-battery-dock",
+      "title": "Battery Swap Dock",
+      "desc": "Companion to the power station: a rolling dock and a wall-mounted bay for charging swappable battery packs. Modeled in Rhino, rendered in KeyShot. Includes a dimensioned orthographic drawing.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330547-battery-dock-dock-with-truck.136.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330542-portable-generator-portable-generator.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330548-battery-dock-portable-generator-battery.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330549-battery-dock-charging-dork.132.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330550-battery-dock-charging-dork.124.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330551-battery-dock-dock-with-truck.138.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-delz-biogas",
+      "title": "Solar Biogas & Hydrogen Generator",
+      "desc": "Containerised biogas/hydrogen unit with fold-out solar panels and service doors. Modeled in Rhino, rendered in KeyShot, with orthographic views.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330552-delz-biogas-1.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330553-delz-biogas-delz-biogas.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330554-delz-biogas-hydrogen-generator.217.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330555-delz-biogas-hydrogen-generator.223.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330556-delz-biogas-all-4.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-smart-steth",
+      "title": "Smart Stethoscope",
+      "desc": "Wearable smart stethoscope: strap, housing and internal PCB stack. Modeled in Rhino, rendered in KeyShot, with orthographic views and an exploded view.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330557-smart-steth-Smart-Steth.59.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330558-smart-steth-smart-seth-cad.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330559-smart-steth-smart-seth-cad-strap.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330560-smart-steth-smart-steth-exploded-view.55.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330561-smart-steth-Smart-Steth.40.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-pos-display",
+      "title": "POS Customer Display",
+      "desc": "Countertop scale and customer-facing display for supermarkets. Modeled in Rhino, rendered in Blender, with orthographic views.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330562-pos-display-cutomer.68.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330563-pos-display-supermarket-CAD.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330564-pos-display-authographic.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330565-pos-display-cutomer.73.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-alpha-hmd",
+      "title": "Alpha HMD",
+      "desc": "Modular head-mounted display: visor, strap and swappable modules. Modeled in Rhino, rendered in KeyShot, with orthographic views and a part breakdown.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330566-alpha-hmd-Alpha-comp.252.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330567-alpha-hmd-alpha-comp.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330568-alpha-hmd-Alpha-comp.254.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330569-alpha-hmd-Alpha-comp.250.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-hardware-wallet",
+      "title": "Cassette Hardware Wallet",
+      "desc": "Crypto hardware wallet inspired by cassette tapes, with an e-ink screen and confirm/cancel buttons. Modeled in Rhino, rendered in KeyShot, with orthographic views.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330570-hardware-wallet-hardware-wallet.238.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330571-hardware-wallet-print.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330572-hardware-wallet-hardware-wallet.224.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330573-hardware-wallet-hardware-wallet.229.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-blate",
+      "title": "Blate",
+      "desc": "A bowl-plate with a built-in utensil rest. Modeled in Rhino, rendered in KeyShot, with orthographic views.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330574-blate-blate-render.271.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330575-blate-blate-cad.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330576-blate-blate-render.260.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330577-blate-Artboard-5.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-stool",
+      "title": "Stool",
+      "desc": "Folding Z-frame stool with a footrest mat. Modeled in Rhino, rendered in KeyShot and Blender, from technical sketch to final render.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330578-stool-Stool.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330579-stool-techincal-sketch.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330580-stool-RWStool.205.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330581-stool-Stool1.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-toothbrush-cup",
+      "title": "Toothbrush Cup",
+      "desc": "Tapered toothbrush cup with a side rest. Modeled in Rhino, rendered in Blender with caustics, with orthographic views.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330582-toothbrush-cup-12.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330583-toothbrush-cup-toothbrush-cup-sketch.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330584-toothbrush-cup-8.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330585-toothbrush-cup-16.webp"
+        }
+      ]
+    },
+    {
+      "id": "cad-water-bottle",
+      "title": "Water Bottle",
+      "desc": "Sports water bottle with a flip-top lid and carry loop. Modeled in Rhino, rendered in Blender.",
+      "link": null,
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797408330586-water-bottle-1.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330587-water-bottle-2.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330588-water-bottle-9.webp"
+        },
+        {
+          "type": "image",
+          "url": "images/1797408330589-water-bottle-4.webp"
         }
       ]
     }
