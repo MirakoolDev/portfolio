@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
     {
       "label": "CAD",
       "hash": "cad",
-      "image": "images/1797415430207-portable-generator-portable-generator.98.webp"
+      "image": "images/1797408330560-smart-steth-smart-steth-exploded-view.55.webp"
     },
     {
       "label": "MOTION",
@@ -781,18 +781,6 @@ window.PROJECTS = {
       ]
     },
     {
-      "id": "motion-vland",
-      "title": "VLAND exclusive parcel",
-      "desc": "Promo animation for an exclusive land parcel drop in Vault Hill's VLAND metaverse.",
-      "link": null,
-      "media": [
-        {
-          "type": "video",
-          "url": "images/motion-vland.mp4"
-        }
-      ]
-    },
-    {
       "id": "motion-product",
       "title": "Product animation",
       "desc": "Short product films: turntables, assembly and concept animations for the smart stethoscope, POS display, Alpha HMD, Flash Lamp, a keycap set and a mug concept.",
@@ -826,8 +814,8 @@ window.PROJECTS = {
     },
     {
       "id": "motion-spaces",
-      "title": "Space walkthroughs",
-      "desc": "Camera walkthroughs of virtual spaces, including the 26 to Life gallery.",
+      "title": "Environments",
+      "desc": "Rooms, galleries and dreamlike spaces in motion: a walkthrough of the 26 to Life gallery, a gallery room, a pool scene, a bedroom set and a quiet interior loop.",
       "link": null,
       "media": [
         {
@@ -837,11 +825,51 @@ window.PROJECTS = {
         {
           "type": "video",
           "url": "images/motion-skin.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-bethesda.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-intrusion.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-olfcr-loop.mp4"
         }
       ]
     }
   ],
   "builds": [
+    {
+      "id": "dcac",
+      "title": "DCAC",
+      "link": "https://dcac.fun",
+      "desc": "Recurring buys for tokenized stocks and crypto on Base. Build a basket of up to five assets, set the amount and schedule, and DCAC buys onchain into your wallet, checking every fill against Chainlink prices. Index tokens built on Bankr, and shared baskets that pay their creator half the fee when copied.",
+      "media": [
+        {
+          "type": "video",
+          "url": "images/1797595200-dcac-trailer.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/1797595200-dcac.jpg"
+        }
+      ]
+    },
+    {
+      "id": "neck-drill-ar",
+      "title": "Neck Drill AR",
+      "link": "https://neck-drill-ar.vercel.app",
+      "desc": "A 3-minute guided neck drill that uses your webcam and MediaPipe face tracking to confirm every rep, reading head turn, tilt and position for each of six moves. Video never leaves the device. Built on Jesse Pollak's original neck-drill site, with the drill by Dan Go.",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1797595200-neck-drill.jpg"
+        }
+      ]
+    },
     {
       "id": "pfwa",
       "title": "PFWA",
@@ -899,6 +927,14 @@ window.PROJECTS = {
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=1mw2lnFyDSc"
+        },
+        {
+          "type": "video",
+          "url": "images/1797595200-ham-trailer.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/1797595200-ham.jpg"
         }
       ]
     },

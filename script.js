@@ -80,22 +80,109 @@ let lightboxOpener = null;
 /* ─────────────────────────────────────────
    Nav Rendering (from SITE_CONFIG.navOrder)
    ───────────────────────────────────────── */
+/* Design has three modes. CAD and Motion keep their own views and URLs
+   (#cad, #motion) but live under the DESIGN tile instead of the main row. */
+const DESIGN_MODES = [
+  { hash: 'design', label: 'Render' },
+  { hash: 'cad',    label: 'Blueprint' },
+  { hash: 'motion', label: 'Motion' }
+];
+const DESIGN_SUBS = DESIGN_MODES.slice(1).map(m => m.hash);
+
 function renderNav() {
   const nav    = document.getElementById('main-nav');
   if (!nav) return;
-  const items  = (SITE_CONFIG.navOrder || []);
+  const all    = (SITE_CONFIG.navOrder || []);
+  const byHash = Object.fromEntries(all.map(item => [item.hash, item]));
+  const items  = all.filter(item => !DESIGN_SUBS.includes(item.hash));
 
   nav.innerHTML = items.map((item, i) => {
     // Only show the image box when an image URL is actually set
     const imgHTML = item.image
       ? `<div class="nav-preview">${buildThumb(item.image, `${item.label} preview`)}</div>`
       : '';
-    return `
+    const link = `
       <a href="#${item.hash}" class="nav-link${item.image ? ' nav-link--has-image' : ''}" id="nav-${item.hash}" style="--i:${i}">
         ${imgHTML}
         <span class="nav-label">${item.label}</span>
       </a>`;
+    if (item.hash !== 'design') return link;
+
+    // DESIGN fans out its two sub-modes as small cards on hover / first tap
+    const cards = DESIGN_SUBS.map((hash, k) => {
+      const sub = byHash[hash] || {};
+      const mode = DESIGN_MODES.find(m => m.hash === hash);
+      const img = sub.image ? buildThumb(sub.image, `${mode.label} preview`) : '';
+      return `<a href="#${hash}" class="nav-fan-card nav-fan-card--${k ? 'right' : 'left'}" id="nav-${hash}" tabindex="0">
+          <span class="nav-fan-thumb">${img}</span>
+          <span class="nav-fan-label">${sub.label || mode.label}</span>
+        </a>`;
+    }).join('');
+    return `<div class="nav-fan" style="--i:${i}">${link}${cards}</div>`;
   }).join('');
+
+  initNavFan(nav);
+}
+
+/** Touch screens have no hover: the first tap on DESIGN opens the fan, the second follows the link. */
+function initNavFan(nav) {
+  const fan = nav.querySelector('.nav-fan');
+  if (!fan) return;
+  const noHover = window.matchMedia('(hover: none)');
+  const main = fan.querySelector('.nav-link');
+
+  main.addEventListener('click', e => {
+    if (noHover.matches && !fan.classList.contains('is-open')) {
+      e.preventDefault();
+      fan.classList.add('is-open');
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!fan.contains(e.target)) fan.classList.remove('is-open');
+  });
+  window.addEventListener('hashchange', () => fan.classList.remove('is-open'));
+}
+
+/* ─────────────────────────────────────────
+   Design mode switch (Render · Blueprint · Motion)
+   ───────────────────────────────────────── */
+let lastDesignMode = null;
+
+function renderModeSwitches() {
+  DESIGN_MODES.forEach(({ hash }) => {
+    const content = document.querySelector(`#view-${hash} .page-content`);
+    if (!content || content.querySelector('.mode-switch')) return;
+    const nav = document.createElement('nav');
+    nav.className = 'mode-switch';
+    nav.setAttribute('aria-label', 'Design view mode');
+    nav.innerHTML = `<span class="mode-switch-thumb" aria-hidden="true"></span>` +
+      DESIGN_MODES.map((m, i) =>
+        `<a href="#${m.hash}" class="mode-switch-option" data-index="${i}"${m.hash === hash ? ' aria-current="page"' : ''}>${m.label}</a>`
+      ).join('');
+    content.prepend(nav);
+  });
+}
+
+/** Slide the active pill from the mode you came from to the one you're on. */
+function syncModeSwitch(target) {
+  document.documentElement.dataset.view = target;
+  const idx = DESIGN_MODES.findIndex(m => m.hash === target);
+  if (idx === -1) { lastDesignMode = null; return; }
+  const sw = document.querySelector(`#view-${target} .mode-switch`);
+  if (!sw) return;
+  const place = i => {
+    const opt = sw.querySelector(`[data-index="${i}"]`);
+    sw.style.setProperty('--thumb-x', `${opt.offsetLeft}px`);
+    sw.style.setProperty('--thumb-w', `${opt.offsetWidth}px`);
+  };
+  const from = lastDesignMode === null ? idx : lastDesignMode;
+  sw.classList.add('no-anim');
+  place(from);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    sw.classList.remove('no-anim');
+    place(idx);
+  }));
+  lastDesignMode = idx;
 }
 
 /* ─────────────────────────────────────────
@@ -245,6 +332,7 @@ function route() {
   if (PROJECTS[target]) {
     renderProjectList(target);
   }
+  syncModeSwitch(target);
 
   // Scroll active view to top (instantly — this is a page change, not a jump)
   const active = document.getElementById(`view-${target}`);
@@ -689,6 +777,7 @@ async function init() {
   initTheme();
   await loadMediaManifest();
   renderNav();
+  renderModeSwitches();
   renderSocialLinks();
   applyContentMargin();
   applyMOLabel();
