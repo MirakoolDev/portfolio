@@ -21,6 +21,11 @@ window.SITE_CONFIG = {
       "image": "images/1797415430207-portable-generator-portable-generator.98.webp"
     },
     {
+      "label": "MOTION",
+      "hash": "motion",
+      "image": "images/motion-cover.webp"
+    },
+    {
       "label": "ONCHAIN",
       "hash": "onchain",
       "image": "images/1778685581971-checks-spaces_-resize.png"
@@ -714,6 +719,124 @@ window.PROJECTS = {
         {
           "type": "image",
           "url": "images/1797408330589-water-bottle-4.webp"
+        }
+      ]
+    }
+  ],
+  "motion": [
+    {
+      "id": "motion-rova",
+      "title": "Rova launch campaign",
+      "desc": "Launch motion for Rova, an on-chain launchpad from DPM Labs: brand loops, a logo reveal and social teasers, with signal, noise and launch themes carried across every piece.",
+      "link": null,
+      "media": [
+        {
+          "type": "video",
+          "url": "images/motion-rova.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-launch-here.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-noise-to-structure.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-viral-signal.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-rova-signal.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-noise-to-signal.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-coin-loop.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-logo-reveal.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-guess-the-crowd.mp4"
+        }
+      ]
+    },
+    {
+      "id": "motion-billboard",
+      "title": "3D billboard",
+      "desc": "3D billboard concept animation.",
+      "link": null,
+      "media": [
+        {
+          "type": "video",
+          "url": "images/motion-billboard.mp4"
+        }
+      ]
+    },
+    {
+      "id": "motion-vland",
+      "title": "VLAND exclusive parcel",
+      "desc": "Promo animation for an exclusive land parcel drop in Vault Hill's VLAND metaverse.",
+      "link": null,
+      "media": [
+        {
+          "type": "video",
+          "url": "images/motion-vland.mp4"
+        }
+      ]
+    },
+    {
+      "id": "motion-product",
+      "title": "Product animation",
+      "desc": "Short product films: turntables, assembly and concept animations for the smart stethoscope, POS display, Alpha HMD, Flash Lamp, a keycap set and a mug concept.",
+      "link": null,
+      "media": [
+        {
+          "type": "video",
+          "url": "images/motion-steth49.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-pos-anim.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-alpha-hmd.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-flash-lamp.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-keycaps.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-mug-concept.mp4"
+        }
+      ]
+    },
+    {
+      "id": "motion-spaces",
+      "title": "Space walkthroughs",
+      "desc": "Camera walkthroughs of virtual spaces, including the 26 to Life gallery.",
+      "link": null,
+      "media": [
+        {
+          "type": "video",
+          "url": "images/motion-26tolife.mp4"
+        },
+        {
+          "type": "video",
+          "url": "images/motion-skin.mp4"
         }
       ]
     }
