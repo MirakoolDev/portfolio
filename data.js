@@ -843,6 +843,30 @@ window.PROJECTS = {
   ],
   "builds": [
     {
+      "id": "realmspace",
+      "title": "realmspace",
+      "link": "https://www.realmspace.tech",
+      "desc": "Live insight for events, pop-ups and showrooms: where visitors go, what they stop for and how long they stay. Sensors turn movement into anonymous counts, shown live by zone and in a report the morning after. No faces, names or recordings. A Floats product.",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1798156800-realmspace.jpg"
+        }
+      ]
+    },
+    {
+      "id": "floats",
+      "title": "Floats",
+      "link": "https://floatsanywhere.com",
+      "desc": "The marketing site for Floats, the company behind realmspace. It explains how brands measure activations, trade shows and retail spaces, with product pages, solutions by industry, case studies and pricing.",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/1798156800-floats.jpg"
+        }
+      ]
+    },
+    {
       "id": "dcac",
       "title": "DCAC",
       "link": "https://dcac.fun",
