@@ -303,6 +303,19 @@ function observeVideos(root) {
   });
 }
 
+/* Safety net for the -9x16 naming rule: once a clip reports its real size,
+   anything taller than it is wide is contained rather than cropped. The frame
+   itself stays put, so this never shifts the layout. */
+function markTallVideos(root) {
+  root.querySelectorAll('.carousel-slide > video').forEach(v => {
+    const flag = () => {
+      if (v.videoHeight > v.videoWidth) v.parentElement.classList.add('is-tall');
+    };
+    if (v.readyState >= 1) flag();
+    else v.addEventListener('loadedmetadata', flag, { once: true });
+  });
+}
+
 /* ─────────────────────────────────────────
    Router
    ───────────────────────────────────────── */
@@ -360,6 +373,7 @@ function renderProjectList(category) {
   container.querySelectorAll('.carousel-viewport').forEach(initCarousel);
   container.querySelectorAll('.carousel-slide img').forEach(markWhenLoaded);
   observeVideos(container);
+  markTallVideos(container);
   observeReveals(container);
 }
 
@@ -390,6 +404,13 @@ function buildProjectItem(p, projectIndex) {
     && p.media && p.media[0]
     && p.media[0].type === 'video'
     && !/^images\/|\.(mp4|webm)$/.test(p.media[0].url);
+  // A phone-shot clip wants a phone-shaped frame, not a cropped square. The
+  // marker lives in the filename because the admin panel rewrites each media
+  // entry as {type, url} — an extra data field would not survive a save.
+  const isPortraitOnly = isSingle
+    && p.media && p.media[0]
+    && p.media[0].type === 'video'
+    && /-9x16\.(mp4|webm)$/i.test(p.media[0].url);
 
   const slides = Array.from({ length: slideCount }, (_, i) => {
     if (p.media && p.media[i]) {
@@ -436,7 +457,7 @@ function buildProjectItem(p, projectIndex) {
 
       <div class="project-expand open" id="expand-${p.id}">
         <div class="project-expand-inner">
-          <div class="carousel-wrap${isSingle ? ' is-single' : ''}${isEmbedOnly ? ' is-wide' : ''}">
+          <div class="carousel-wrap${isSingle ? ' is-single' : ''}${isEmbedOnly ? ' is-wide' : ''}${isPortraitOnly ? ' is-portrait' : ''}">
             <button class="carousel-btn" data-dir="prev" data-pid="${p.id}" aria-label="Previous image" disabled>←</button>
             <div class="carousel-viewport" id="vp-${p.id}" tabindex="0" role="group" aria-label="${p.title} media">${slides}</div>
             <button class="carousel-btn" data-dir="next" data-pid="${p.id}" aria-label="Next image">→</button>

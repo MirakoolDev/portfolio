@@ -738,6 +738,17 @@ a.project-title-link:hover::after {
   cursor: pointer;
 }
 
+/* A phone-shot clip reads as a phone: a 9:16 card at roughly handset width,
+   rather than a square that crops half the frame away. */
+.carousel-wrap.is-portrait .carousel-viewport {
+  grid-auto-columns: min(100%, 320px);
+}
+
+.carousel-wrap.is-portrait .carousel-slide {
+  aspect-ratio: 9 / 16;
+  cursor: pointer;
+}
+
 .carousel-slide {
   position: relative;
   scroll-snap-align: start;
@@ -798,6 +809,12 @@ a.project-title-link:hover::after {
 /* Media fades in once decoded instead of popping */
 .carousel-slide img:not(.is-loaded) {
   opacity: 0;
+}
+
+/* Marked by markTallVideos(): a clip taller than it is wide is shown whole,
+   whatever shape the frame around it turned out to be. */
+.carousel-slide.is-tall video {
+  object-fit: contain;
 }
 
 .carousel-slide:hover img,
@@ -1198,7 +1215,10 @@ a.project-title-link:hover::after {
   }
 
   .carousel-wrap.is-single .carousel-viewport,
-  .carousel-wrap.is-wide .carousel-viewport {
+  .carousel-wrap.is-wide .carousel-viewport,
+  /* On a phone, a phone-format clip filling the column is the native
+     reading — better than a narrow card with a dead band beside it. */
+  .carousel-wrap.is-portrait .carousel-viewport {
     grid-auto-columns: 100%;
   }
 

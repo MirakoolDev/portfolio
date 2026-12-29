@@ -4,4 +4,8 @@
     <loc>https://miracleotugo.art/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://miracleotugo.art/sleighray/</loc>
+    <priority>0.6</priority>
+  </url>
 </urlset>
