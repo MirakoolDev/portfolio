@@ -846,7 +846,7 @@ window.PROJECTS = {
       "id": "sleighray",
       "title": "SleighRay",
       "link": "https://www.snapchat.com/lens/6acaad82347d49abbfec5737b19209cc",
-      "desc": "A Christmas AR face game for Snapchat. Naughty-list toys roll down a snowy sleigh road and you burn them with candy-cane eye lasers \u2014 open your mouth to fire the wide Star Beam, and leave the nice list alone. Three lives, a road that keeps speeding up, scores on Snap's leaderboard, and a Lens+ Blizzard mode with golden presents and x4 combos. Built in Lens Studio, 2.2k lines of TypeScript.",
+      "desc": "A Christmas AR face game for Snapchat. Naughty-list toys roll down a snowy sleigh road and you burn them with candy-cane eye lasers \u2014 open your mouth to fire the wide Star Beam, and leave the nice list alone. Three lives, a road that keeps speeding up, an Abominable Snowbeast every 45 seconds, scores on Snap's leaderboard, and a Lens+ Blizzard mode with golden presents and x4 combos. Built in Lens Studio, 2.5k lines of TypeScript.",
       "media": [
         {
           "type": "video",

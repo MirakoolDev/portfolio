@@ -191,6 +191,17 @@
             border-color: #FFF9B0;
         }
 
+        /* The second real way to play, so it outranks the two utility links
+           without competing with the lens itself for the yellow. */
+        .btn--web {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn--web:hover {
+            background: #FFFFFF;
+            color: #0C0C0C;
+        }
+
         .btn:hover {
             border-color: #FFFFFF;
         }
@@ -258,23 +269,28 @@
                 Leave the nice list alone, or it costs you.</p>
 
             <ul class="specs">
-                <li><span>Built with</span>Lens Studio 5.26, 2.2k lines of TypeScript</li>
+                <li><span>Built with</span>Lens Studio 5.26, 2.5k lines of TypeScript</li>
                 <li><span>Tracking</span>Eye and mouth, face-anchored HUD</li>
                 <li><span>Modes</span>Classic, plus a Lens+ Blizzard mode with golden presents and x4 combos</li>
-                <li><span>Live</span>Snap leaderboard, three lives, a road that keeps speeding up</li>
+                <li><span>Live</span>Snap leaderboard, three lives, a road that keeps speeding up, formations
+                    from 30s and an Abominable Snowbeast every 45s</li>
+                <li><span>Also on web</span>A browser port with the same modes, Blizzard unlocked and a
+                    no-camera fallback. Your video never leaves the device.</li>
             </ul>
 
             <div class="actions">
                 <a class="btn btn--primary" href="https://www.snapchat.com/lens/6acaad82347d49abbfec5737b19209cc"
                     target="_blank" rel="noopener">Open in Snapchat</a>
+                <a class="btn btn--web" href="https://sleigh-ray.vercel.app/" target="_blank" rel="noopener">Play in
+                    your browser</a>
                 <a class="btn" href="../images/1798502400-sleighray-9x16.mp4" download>Download the clip</a>
-                <a class="btn" href="../#builds">More builds</a>
             </div>
         </div>
     </main>
 
     <footer>
         <a href="../">Miracle Otugo</a>
+        <a href="../#builds">More builds</a>
         <a href="mailto:miracleotugo@gmail.com">miracleotugo@gmail.com</a>
     </footer>
 </body>
