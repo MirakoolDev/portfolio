@@ -24,6 +24,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT      = path.join(__dirname, '..');
 const PAGES_DIR = path.join(ROOT, 'pages');
@@ -280,8 +281,12 @@ function main() {
     process.exit(1);
   }
 
-  // One stamp for the whole run, so every page busts its stylesheet together
-  const v = Math.floor(Date.now() / 1000);
+  /* The stylesheet's own fingerprint, not a timestamp — a rebuild that
+     changes nothing leaves every page byte-identical, so the diff only ever
+     shows what actually moved. */
+  const v = crypto.createHash('sha1')
+    .update(fs.readFileSync(path.join(ROOT, 'project-page.css')))
+    .digest('hex').slice(0, 10);
 
   specs.forEach(spec => {
     spec._v = v;
@@ -313,7 +318,7 @@ function main() {
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
   );
   console.log('  ✓ sitemap.xml');
-  console.log(`\n  project-page.css?v=${v} — bump the same stamp in index.html if you touched it.`);
+  console.log(`\n  project-page.css?v=${v}`);
 }
 
 main();
