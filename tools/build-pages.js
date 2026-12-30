@@ -108,6 +108,8 @@ function render(p) {
   const cardMeta = card ? MEDIA[card] : null;
   const cardW = p.cardWidth  || (cardMeta && cardMeta.w) || 1200;
   const cardH = p.cardHeight || (cardMeta && cardMeta.h) || 630;
+  const cardType = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' }
+    [(card || '').split('.').pop().toLowerCase()] || 'image/jpeg';
 
   const heroHTML = !hero ? '' : isVideo(hero)
     ? `<video src="${esc(rel(hero.url))}"${hero.poster ? ` poster="${esc(rel(hero.poster))}"` : ''}
@@ -161,11 +163,16 @@ function render(p) {
     `<meta property="og:title" content="${esc(p.ogTitle || p.title)}">`,
     `<meta property="og:description" content="${esc(p.ogDescription || p.description)}">`,
     `<meta property="og:url" content="${SITE}/${p.slug}/">`,
-    `<meta property="og:type" content="${ogVideo ? 'video.other' : 'article'}">`,
+    `<meta property="og:type" content="${p.ogType || (ogVideo ? 'video.other' : 'article')}">`,
     ...(card ? [
       `<meta property="og:image" content="${esc(abs(card))}">`,
+      // Some older crawlers only look at secure_url, and a couple want the
+      // mime type spelled out before they'll fetch the file at all.
+      `<meta property="og:image:secure_url" content="${esc(abs(card))}">`,
+      `<meta property="og:image:type" content="${cardType}">`,
       `<meta property="og:image:width" content="${cardW}">`,
-      `<meta property="og:image:height" content="${cardH}">`
+      `<meta property="og:image:height" content="${cardH}">`,
+      `<meta property="og:image:alt" content="${esc(p.cardAlt || p.ogDescription || p.description)}">`
     ] : []),
     ...(ogVideo ? [
       `<meta property="og:video" content="${esc(abs(ogVideo.url))}">`,

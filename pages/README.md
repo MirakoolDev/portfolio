@@ -45,6 +45,8 @@ filename.
 | `actions` | `[{ label, href, style }]`. `style` is `primary` (filled, the accent colour), `web` (bright outline) or left out (plain outline) |
 | `accent` / `accentHover` | the primary button's colour, when the project has one of its own |
 | `card` | the 1200×630 still for link previews. Falls back to the hero's poster, then the hero, then the first gallery image |
+| `cardAlt` | alt text on the preview image. Defaults to `ogDescription` |
+| `ogType` | defaults to `video.other` when the page has a video, else `article`. Set it to `website` if a client is showing the video instead of the card image — see below |
 | `media` | see below. The first entry is the hero |
 | `order` | sort order in the sitemap |
 | `priority` | sitemap priority, default 0.6 |
@@ -68,6 +70,24 @@ filename.
   iMessage, Discord, Telegram and Facebook. X and LinkedIn show the `card`
   image instead — a player card there needs a domain whitelist Twitter stopped
   granting.
+
+### When the preview image doesn't show
+
+The trade-off lives in `og:type`. A page with a video gets `video.other`, which
+is what makes the clip play inline — but some clients read that as "this is a
+video, not a picture" and skip the card image. Setting `"ogType": "website"`
+gives up Facebook's inline player and makes the image show everywhere.
+
+Before changing anything, check it isn't just a cache. Every platform stores a
+scrape for days and won't re-read the page on its own:
+
+- Facebook / WhatsApp — Sharing Debugger, "Scrape Again"
+- LinkedIn — Post Inspector
+- X — no public tool any more; it clears itself after about a week
+- Slack, Discord — re-posting the link usually re-fetches
+
+Appending `?v=2` to the URL forces a fresh scrape anywhere, which is the
+quickest way to tell a caching problem from a markup one.
 
 ## The look
 
