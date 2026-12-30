@@ -600,6 +600,47 @@ a.project-title-link:hover::after {
   opacity: 1;
 }
 
+/* Its own page on this site, not somewhere else — so an arrow, not ↗ */
+a.project-title-link--page::after {
+  content: '→';
+}
+
+a.project-title-link--page:hover::after {
+  transform: translate(2px, 0);
+}
+
+/* Says out loud what the title link does, since a project with a page of its
+   own has more behind it than the card can show */
+.project-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.25s var(--ease);
+}
+
+.project-page-link::after {
+  content: '→';
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.project-page-link:hover,
+.project-page-link:focus-visible {
+  color: var(--text-primary);
+}
+
+.project-page-link:hover::after,
+.project-page-link:focus-visible::after {
+  transform: translateX(3px);
+}
+
 /* Title — non-link variant (click to expand) */
 .project-title-text {
   display: inline-block;
@@ -1525,11 +1566,36 @@ a.project-title-link:hover::after {
 .nav-fan.is-open > .nav-link .nav-label::after { opacity: 0; }
 
 @media (max-width: 680px) {
-  /* Phones: the cards rise straight above the tile, side by side, so the
-     right-hand column never pushes one off screen */
-  .nav-fan-card { width: 50px; margin-left: -25px; font-size: 8.5px; z-index: 3; }
-  .nav-fan.is-open .nav-fan-card--left { transform: translate(-29px, -92px) rotate(-6deg) scale(1); }
-  .nav-fan.is-open .nav-fan-card--right { transform: translate(29px, -92px) rotate(6deg) scale(1); }
+  /* Phones: the nav is a 3-column grid and DESIGN sits in the right-hand
+     column, so a tile-anchored card lands within a few pixels of the screen
+     edge — and #view-main clips it. Anchor the pair to the nav instead and
+     centre it, which holds wherever DESIGN ends up in navOrder. */
+  .main-nav { position: relative; }
+  .nav-fan { position: static; }
+
+  /* pageIn ends on translateY(0) — still a transform, which would make the
+     tile a containing block and undo the above. Animate the link instead. */
+  #view-main .nav-fan { animation: none; }
+  #view-main .nav-fan .nav-link {
+    animation: pageIn 0.5s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+  }
+
+  .nav-fan-card {
+    width: 56px;
+    margin-left: -28px;
+    font-size: 8.5px;
+    z-index: 3;
+  }
+
+  .nav-fan:hover .nav-fan-card--left,
+  .nav-fan:focus-within .nav-fan-card--left,
+  .nav-fan.is-open .nav-fan-card--left { transform: translate(-38px, -94px) rotate(-6deg) scale(1); }
+
+  .nav-fan:hover .nav-fan-card--right,
+  .nav-fan:focus-within .nav-fan-card--right,
+  .nav-fan.is-open .nav-fan-card--right { transform: translate(38px, -94px) rotate(6deg) scale(1); }
+
   .mode-switch { margin-bottom: 30px; }
   .mode-switch-option { padding: 7px 12px; font-size: 10px; letter-spacing: 0.12em; }
 }

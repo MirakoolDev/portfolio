@@ -393,10 +393,18 @@ function markWhenLoaded(img) {
 }
 
 function buildProjectItem(p, projectIndex) {
-  // Title: link if external URL provided, otherwise plain text
-  const titleEl = p.link
-    ? `<a href="${p.link}" target="_blank" rel="noopener" class="project-title-link">${p.title}</a>`
-    : `<span class="project-title-text" data-pid="${p.id}">${p.title}</span>`;
+  /* A project with a page of its own (see tools/build-pages.js) sends the
+     title there rather than straight out to the external link — the page
+     carries the write-up and every way in, so nobody lands on a Snapchat
+     link from a desktop and hits a dead end. */
+  const page = (window.PROJECT_PAGES || {})[p.id];
+
+  // Title: its own page first, then an external link, else plain text
+  const titleEl = page
+    ? `<a href="${page.url}" class="project-title-link project-title-link--page">${p.title}</a>`
+    : p.link
+      ? `<a href="${p.link}" target="_blank" rel="noopener" class="project-title-link">${p.title}</a>`
+      : `<span class="project-title-text" data-pid="${p.id}">${p.title}</span>`;
 
   const slideCount = p.media && p.media.length > 0 ? p.media.length : 1;
   const isSingle   = slideCount <= 1;
@@ -439,6 +447,11 @@ function buildProjectItem(p, projectIndex) {
     ? `<p class="project-description">${p.desc}</p>`
     : '';
 
+  // Spelled out as well as on the title, so the page is obviously there
+  const pageLink = page
+    ? `<a class="project-page-link" href="${page.url}">Open project page</a>`
+    : '';
+
   return `
     <div class="project-item reveal" id="item-${p.id}">
       <div class="project-header">
@@ -453,6 +466,7 @@ function buildProjectItem(p, projectIndex) {
             aria-label="Collapse ${p.title}"><svg width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 5.5 5.5 1 10 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         ${description}
+        ${pageLink}
       </div>
 
       <div class="project-expand open" id="expand-${p.id}">

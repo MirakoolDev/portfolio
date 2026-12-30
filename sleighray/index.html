@@ -5,17 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SleighRay — AR face game for Snapchat | Miracle Otugo</title>
-    <meta name="description"
-        content="A Christmas AR face game built in Lens Studio. Naughty-list toys roll down a snowy sleigh road and you burn them with candy-cane eye lasers.">
+    <meta name="description" content="A Christmas AR face game built in Lens Studio. Naughty-list toys roll down a snowy sleigh road and you burn them with candy-cane eye lasers.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://miracleotugo.art/sleighray/">
 
-    <!-- Social preview: the card carries the still, og:video lets players that
+    <!-- Social preview: the card carries the still; og:video lets players that
          support it (iMessage, Discord, Telegram, Facebook) play it inline. -->
     <meta property="og:site_name" content="Miracle Otugo">
     <meta property="og:title" content="SleighRay — an AR face game for Snapchat">
-    <meta property="og:description"
-        content="Naughty-list toys roll down a snowy sleigh road. Burn them with candy-cane eye lasers; open your mouth for the Star Beam.">
+    <meta property="og:description" content="Naughty-list toys roll down a snowy sleigh road. Burn them with candy-cane eye lasers; open your mouth for the Star Beam.">
     <meta property="og:url" content="https://miracleotugo.art/sleighray/">
     <meta property="og:type" content="video.other">
     <meta property="og:image" content="https://miracleotugo.art/images/1798502400-sleighray.jpg">
@@ -29,8 +27,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SleighRay — an AR face game for Snapchat">
-    <meta name="twitter:description"
-        content="Naughty-list toys roll down a snowy sleigh road. Burn them with candy-cane eye lasers; open your mouth for the Star Beam.">
+    <meta name="twitter:description" content="Naughty-list toys roll down a snowy sleigh road. Burn them with candy-cane eye lasers; open your mouth for the Star Beam.">
     <meta name="twitter:image" content="https://miracleotugo.art/images/1798502400-sleighray.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,252 +35,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&amp;display=swap"
         rel="stylesheet">
     <link rel="icon" href="../images/favicon.webp">
-
-    <style>
-        /* Standalone on purpose: styles.css is built around the single-page
-           router, and this page has to render on its own from one request. */
-        :root {
-            --bg: #0C0C0C;
-            --text-primary: #FFFFFF;
-            --text-secondary: #9A9A9A;
-            --hairline: rgba(255, 255, 255, 0.14);
-            --font-family: 'Futura', 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            --gutter: clamp(20px, 4.5vw, 56px);
-            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html,
-        body {
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text-primary);
-            font-family: var(--font-family);
-            font-size: 14px;
-            letter-spacing: 0.02em;
-            -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        .wrap {
-            flex: 1 0 auto;
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: clamp(28px, 6vh, 64px) var(--gutter) 48px;
-            display: grid;
-            grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-            gap: clamp(28px, 5vw, 64px);
-            align-items: start;
-        }
-
-        .player {
-            position: relative;
-            aspect-ratio: 9 / 16;
-            background: #111;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .player video {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .eyebrow {
-            margin: 0 0 14px;
-            font-size: 11px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-        }
-
-        h1 {
-            margin: 0 0 18px;
-            font-size: clamp(34px, 6vw, 56px);
-            font-weight: 400;
-            line-height: 1.02;
-            letter-spacing: -0.01em;
-        }
-
-        .lede {
-            margin: 0 0 20px;
-            max-width: 46ch;
-            font-size: 15px;
-            line-height: 1.65;
-            color: var(--text-secondary);
-        }
-
-        .lede strong {
-            color: var(--text-primary);
-            font-weight: 400;
-        }
-
-        .specs {
-            margin: 0 0 32px;
-            padding: 0;
-            list-style: none;
-            max-width: 46ch;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-        }
-
-        .specs li {
-            display: flex;
-            gap: 18px;
-            padding: 9px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-            font-size: 13px;
-            line-height: 1.5;
-            color: var(--text-secondary);
-        }
-
-        .specs span {
-            flex: 0 0 92px;
-            font-size: 11px;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #5E5E5E;
-            padding-top: 1px;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border: 1px solid var(--hairline);
-            border-radius: 999px;
-            font-size: 12px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
-        }
-
-        .btn--primary {
-            background: #FFF159;
-            border-color: #FFF159;
-            color: #0C0C0C;
-        }
-
-        .btn--primary:hover {
-            background: #FFF9B0;
-            border-color: #FFF9B0;
-        }
-
-        /* The second real way to play, so it outranks the two utility links
-           without competing with the lens itself for the yellow. */
-        .btn--web {
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-
-        .btn--web:hover {
-            background: #FFFFFF;
-            color: #0C0C0C;
-        }
-
-        .btn:hover {
-            border-color: #FFFFFF;
-        }
-
-        .btn:focus-visible,
-        .player:focus-visible {
-            outline: 2px solid rgba(255, 255, 255, 0.55);
-            outline-offset: 3px;
-        }
-
-        footer {
-            flex: 0 0 auto;
-            padding: 0 var(--gutter) 34px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 26px;
-            font-size: 12px;
-            color: #6B6B6B;
-        }
-
-        footer a {
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #FFFFFF;
-        }
-
-        @media (max-width: 760px) {
-            .wrap {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 26px;
-            }
-
-            .player {
-                max-width: 320px;
-                margin: 0 auto;
-                width: 100%;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                transition: none !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../project-page.css?v=1798624588">
 </head>
 
-<body>
+<body class="hero-portrait" style="--btn-accent:#FFF159;--btn-accent-hover:#FFF9B0">
+    <header class="bar">
+        <a class="bar-home" href="../">Miracle Otugo</a>
+        <a class="bar-back" href="../#builds">More builds</a>
+    </header>
+
     <main class="wrap">
-        <div class="player">
-            <video src="../images/1798502400-sleighray-9x16.mp4"
-                poster="../images/1798502400-sleighray.jpg" muted loop autoplay playsinline controls
-                preload="metadata" aria-label="SleighRay gameplay recording"></video>
+        <div class="player" style="aspect-ratio:720 / 1280">
+            <video src="../images/1798502400-sleighray-9x16.mp4" poster="../images/1798502400-sleighray.jpg"
+                muted loop autoplay playsinline controls preload="metadata"
+                aria-label="SleighRay gameplay recording"></video>
         </div>
 
-        <div>
+        <div class="copy">
             <p class="eyebrow">Snapchat Lens · AR</p>
             <h1>SleighRay</h1>
 
-            <p class="lede">Naughty-list toys roll down a snowy sleigh road towards you — rogue presents,
-                coal, gingerbread, evil snowmen. You burn them with <strong>candy-cane eye lasers</strong>,
-                aimed by where you actually look. Open your mouth to fire the wide <strong>Star Beam</strong>.
-                Leave the nice list alone, or it costs you.</p>
-
+            <p class="lede">Naughty-list toys roll down a snowy sleigh road towards you — rogue presents, coal, gingerbread, evil snowmen. You burn them with <strong>candy-cane eye lasers</strong>, aimed by where you actually look. Open your mouth to fire the wide <strong>Star Beam</strong>. Leave the nice list alone, or it costs you.</p>
             <ul class="specs">
                 <li><span>Built with</span>Lens Studio 5.26, 2.5k lines of TypeScript</li>
                 <li><span>Tracking</span>Eye and mouth, face-anchored HUD</li>
                 <li><span>Modes</span>Classic, plus a Lens+ Blizzard mode with golden presents and x4 combos</li>
-                <li><span>Live</span>Snap leaderboard, three lives, a road that keeps speeding up, formations
-                    from 30s and an Abominable Snowbeast every 45s</li>
-                <li><span>Also on web</span>A browser port with the same modes, Blizzard unlocked and a
-                    no-camera fallback. Your video never leaves the device.</li>
+                <li><span>Live</span>Snap leaderboard, three lives, a road that keeps speeding up, formations from 30s and an Abominable Snowbeast every 45s</li>
+                <li><span>Also on web</span>A browser port with the same modes, Blizzard unlocked and a no-camera fallback. Your video never leaves the device.</li>
             </ul>
-
             <div class="actions">
-                <a class="btn btn--primary" href="https://www.snapchat.com/lens/6acaad82347d49abbfec5737b19209cc"
-                    target="_blank" rel="noopener">Open in Snapchat</a>
-                <a class="btn btn--web" href="https://sleigh-ray.vercel.app/" target="_blank" rel="noopener">Play in
-                    your browser</a>
-                <a class="btn" href="../images/1798502400-sleighray-9x16.mp4" download>Download the clip</a>
+                <a class="btn btn--primary" href="https://www.snapchat.com/lens/6acaad82347d49abbfec5737b19209cc" target="_blank" rel="noopener">Open in Snapchat</a>
+                <a class="btn btn--web" href="https://sleigh-ray.vercel.app/" target="_blank" rel="noopener">Play in your browser</a>
             </div>
         </div>
     </main>
@@ -293,6 +75,7 @@
         <a href="../#builds">More builds</a>
         <a href="mailto:miracleotugo@gmail.com">miracleotugo@gmail.com</a>
     </footer>
+
 </body>
 
 </html>

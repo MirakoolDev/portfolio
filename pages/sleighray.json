@@ -1,0 +1,47 @@
+{
+  "slug": "sleighray",
+  "projectId": "sleighray",
+  "category": "builds",
+  "order": 10,
+  "priority": 0.6,
+
+  "title": "SleighRay",
+  "eyebrow": "Snapchat Lens · AR",
+  "headline": "SleighRay — AR face game for Snapchat | Miracle Otugo",
+  "ogTitle": "SleighRay — an AR face game for Snapchat",
+  "description": "A Christmas AR face game built in Lens Studio. Naughty-list toys roll down a snowy sleigh road and you burn them with candy-cane eye lasers.",
+  "ogDescription": "Naughty-list toys roll down a snowy sleigh road. Burn them with candy-cane eye lasers; open your mouth for the Star Beam.",
+
+  "accent": "#FFF159",
+  "accentHover": "#FFF9B0",
+
+  "lede": "Naughty-list toys roll down a snowy sleigh road towards you — rogue presents, coal, gingerbread, evil snowmen. You burn them with <strong>candy-cane eye lasers</strong>, aimed by where you actually look. Open your mouth to fire the wide <strong>Star Beam</strong>. Leave the nice list alone, or it costs you.",
+
+  "specs": [
+    { "label": "Built with", "value": "Lens Studio 5.26, 2.5k lines of TypeScript" },
+    { "label": "Tracking", "value": "Eye and mouth, face-anchored HUD" },
+    { "label": "Modes", "value": "Classic, plus a Lens+ Blizzard mode with golden presents and x4 combos" },
+    { "label": "Live", "value": "Snap leaderboard, three lives, a road that keeps speeding up, formations from 30s and an Abominable Snowbeast every 45s" },
+    { "label": "Also on web", "value": "A browser port with the same modes, Blizzard unlocked and a no-camera fallback. Your video never leaves the device." }
+  ],
+
+  "actions": [
+    { "label": "Open in Snapchat", "href": "https://www.snapchat.com/lens/6acaad82347d49abbfec5737b19209cc", "style": "primary" },
+    { "label": "Play in your browser", "href": "https://sleigh-ray.vercel.app/", "style": "web" }
+  ],
+
+  "card": "images/1798502400-sleighray.jpg",
+  "cardWidth": 1200,
+  "cardHeight": 630,
+
+  "media": [
+    {
+      "type": "video",
+      "url": "images/1798502400-sleighray-9x16.mp4",
+      "poster": "images/1798502400-sleighray.jpg",
+      "w": 720,
+      "h": 1280,
+      "caption": "gameplay recording"
+    }
+  ]
+}

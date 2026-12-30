@@ -1,0 +1,329 @@
+/* ═══════════════════════════════════════════════════════════════════
+   project-page.css — the shared look for every page under tools/build-pages.js
+
+   Deliberately separate from styles.css: those styles are built around the
+   single-page router (hidden views, hash routing, reveal-on-scroll), and a
+   project page has to stand on its own from one request so an unfurl bot
+   can read it. Keep this file self-contained.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #0C0C0C;
+  --bg-raised: #141414;
+  --text-primary: #FFFFFF;
+  --text-secondary: #9A9A9A;
+  --text-faint: #5E5E5E;
+  --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-soft: rgba(255, 255, 255, 0.07);
+  --font-family: 'Futura', 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --gutter: clamp(20px, 4.5vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+}
+
+/* ────────────────────────────────────────
+   Top bar — the way back to the site
+   ──────────────────────────────────────── */
+.bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 26px var(--gutter) 0;
+}
+
+.bar a {
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.25s var(--ease);
+}
+
+.bar a:hover {
+  color: var(--text-primary);
+}
+
+.bar-home {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.bar-back::before {
+  content: '←';
+  margin-right: 7px;
+  display: inline-block;
+}
+
+/* ────────────────────────────────────────
+   Hero + copy
+   ──────────────────────────────────────── */
+.wrap {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vh, 52px) var(--gutter) 48px;
+  display: grid;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+/* A phone-shot clip gets a narrow column and lets the writing lead */
+.hero-portrait .wrap {
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+}
+
+/* Anything wider leads, and the writing becomes the sidebar */
+.hero-wide .wrap {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+}
+
+.player {
+  position: relative;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.player video,
+.player img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(34px, 6vw, 56px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0 0 20px;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.lede strong {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.specs {
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  max-width: 46ch;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.specs li {
+  display: flex;
+  gap: 18px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.specs span {
+  flex: 0 0 92px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding-top: 1px;
+}
+
+/* ────────────────────────────────────────
+   Actions
+   ──────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.btn:hover {
+  border-color: #FFFFFF;
+}
+
+/* The primary way in. Set `"style": "primary"` and, where the project has a
+   brand colour of its own, `--btn-accent` on the page spec. */
+.btn--primary {
+  background: var(--btn-accent, #FFFFFF);
+  border-color: var(--btn-accent, #FFFFFF);
+  color: #0C0C0C;
+}
+
+.btn--primary:hover {
+  background: var(--btn-accent-hover, #DADADA);
+  border-color: var(--btn-accent-hover, #DADADA);
+}
+
+/* A second real way in, so it outranks plain links without competing
+   with the primary for the accent colour. */
+.btn--web {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn--web:hover {
+  background: #FFFFFF;
+  color: #0C0C0C;
+}
+
+.btn:focus-visible,
+.player:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 3px;
+}
+
+/* ────────────────────────────────────────
+   Everything else from the project
+   ──────────────────────────────────────── */
+.more {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  align-items: start;
+}
+
+.more-item {
+  margin: 0;
+  background: var(--bg-raised);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.more-item video,
+.more-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.more-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 14px 10px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+}
+
+/* ────────────────────────────────────────
+   Footer
+   ──────────────────────────────────────── */
+footer {
+  flex: 0 0 auto;
+  padding: 0 var(--gutter) 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  font-size: 12px;
+  color: #6B6B6B;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #FFFFFF;
+}
+
+/* ────────────────────────────────────────
+   Responsive
+   ──────────────────────────────────────── */
+@media (max-width: 760px) {
+
+  .hero-portrait .wrap,
+  .hero-wide .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  /* A portrait clip the full width of a phone is taller than the screen —
+     cap it so the title is still visible underneath. */
+  .hero-portrait .player {
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
