@@ -843,6 +843,18 @@ window.PROJECTS = {
   ],
   "builds": [
     {
+      "id": "charmcast",
+      "title": "Charmcast",
+      "link": "https://www.snapchat.com/lens/15c0ebd61d5944a68a682c15739dd522",
+      "desc": "A hand-tracking AR game for Snapchat. A spellbook has fallen open and its doodles are loose in your room \u2014 you draw a symbol in the air above one to seal it in ice, then flick your hand to shatter the block. Four symbols, six creatures from a hopping Blot to a Grand Tome that throws its own, three lives, and an open palm earned at 20 points that freezes everything for six seconds. A Lens+ Midnight Chapter adds a fifth symbol that freezes three at once. Built in Lens Studio, 4.1k lines of TypeScript.",
+      "media": [
+        {
+          "type": "video",
+          "url": "images/1798761600-charmcast-9x16.mp4"
+        }
+      ]
+    },
+    {
       "id": "sleighray",
       "title": "SleighRay",
       "link": "https://www.snapchat.com/lens/6acaad82347d49abbfec5737b19209cc",

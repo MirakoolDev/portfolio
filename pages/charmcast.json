@@ -1,0 +1,47 @@
+{
+  "slug": "charmcast",
+  "projectId": "charmcast",
+  "category": "builds",
+  "order": 20,
+  "priority": 0.6,
+
+  "title": "Charmcast",
+  "eyebrow": "Snapchat Lens · AR",
+  "headline": "Charmcast — hand-tracking AR spell game for Snapchat | Miracle Otugo",
+  "ogTitle": "Charmcast — draw the spell, freeze it, flick it apart",
+  "description": "A hand-tracking AR game built in Lens Studio. Doodles have escaped a spellbook into your room: draw a symbol in the air to freeze one in ice, then flick your hand to shatter it.",
+  "ogDescription": "Doodles have escaped a spellbook into your room. Draw a symbol in the air to freeze one in ice, then flick your hand to shatter it.",
+
+  "accent": "#FFF159",
+  "accentHover": "#FFF9B0",
+
+  "lede": "A spellbook has fallen open and its doodles are loose in your room — hopping Blots, fluttering Page Moths, a Candle Crab that scuttles and dashes. You <strong>draw a symbol in the air above one</strong> to seal it in ice, then <strong>flick your hand</strong> to shatter the block. Let the timer run out instead and it shoots you, and that costs a life.",
+
+  "specs": [
+    { "label": "Built with", "value": "Lens Studio, 4.1k lines of TypeScript" },
+    { "label": "Tracking", "value": "Hand and fingertip on the rear camera, so the creatures sit on your real desk. A fist crushes the nearest one; an open palm is the power-up." },
+    { "label": "Symbols", "value": "Circle, V, upside-down V and Z — one stroke each, drawable in either direction and mirrored, so either camera works" },
+    { "label": "Creatures", "value": "Six, needing one to three symbols each: an Inkwell splits into two Blots when it dies, and the Grand Tome boss throws its own" },
+    { "label": "Live", "value": "Snap leaderboard, three lives, and an open palm earned at 20 points that freezes everything for six seconds" },
+    { "label": "Lens+", "value": "Midnight Chapter — faster waves, creatures that change symbol mid-flight, rare ones worth double, and a fifth symbol, a figure 8, that freezes three at once" }
+  ],
+
+  "actions": [
+    { "label": "Open in Snapchat", "href": "https://www.snapchat.com/lens/15c0ebd61d5944a68a682c15739dd522", "style": "primary" }
+  ],
+
+  "card": "images/1798761600-charmcast.jpg",
+  "cardWidth": 1200,
+  "cardHeight": 630,
+
+  "media": [
+    {
+      "type": "video",
+      "url": "images/1798761600-charmcast-9x16.mp4",
+      "poster": "images/1798761600-charmcast.jpg",
+      "w": 720,
+      "h": 1280,
+      "caption": "gameplay recording"
+    }
+  ]
+}

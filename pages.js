@@ -3,5 +3,9 @@ window.PROJECT_PAGES = {
   "sleighray": {
     "url": "sleighray/",
     "title": "SleighRay"
+  },
+  "charmcast": {
+    "url": "charmcast/",
+    "title": "Charmcast"
   }
 };
